@@ -31,6 +31,31 @@ OBJS = \
 # Cross-compiling (e.g., on Mac OS X)
 # TOOLPREFIX = i386-jos-elf
 
+
+# option for which shell to build
+SHLANG ?= b
+
+ifeq ($(SHLANG),c)
+
+SHOBJ = userspace/programs/sh_c.o
+
+$(SHOBJ): userspace/programs/sh.c
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+else ifeq ($(SHLANG),b)
+
+SHOBJ = userspace/programs/sh_b.o
+
+$(SHOBJ): userspace/programs/sh.b
+	b32 $< -tlinux -o sh.asm
+	nasm -f elf32 sh.asm -o $@
+
+else
+
+$(error Unknown SHLANG '$(SHLANG)'; use 'c' or 'b')
+
+endif
+
 # Using native tools (e.g., on X86 Linux)
 #TOOLPREFIX = 
 
@@ -145,6 +170,10 @@ architecture/x86/vectors.S: architecture/x86/vectors.pl
 
 ULIB = userspace/libraries/ulib.o architecture/x86/assembly/usys.o userspace/libraries/printf.o userspace/libraries/umalloc.o
 
+_sh: $(SHOBJ) $(ULIB)
+	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $^
+	$(OBJDUMP) -S $@ > sh.asm
+	$(OBJDUMP) -t $@ | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > sh.sym
 _%: userspace/programs/%.o $(ULIB)
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $^
 	$(OBJDUMP) -S $@ > $*.asm
@@ -190,7 +219,7 @@ fs.img: mkfs README $(UPROGS)
 clean: 
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \
 	*.o *.d *.asm *.sym bootblock entryother \
-	kernel/*.o kernel/*/*.o architecture/x86/*.o architecture/x86/assembly/*.o \
+	kernel.elf/*.o kernel.elf/*/*.o architecture/x86/*.o architecture/x86/assembly/*.o \
 	userspace/programs/*.o userspace/libraries/*.o architecture/x86/vectors.S \
 	kernel/*.d kernel/*/*.d architecture/x86/*.d architecture/x86/assembly/*.d \
 	userspace/programs/*.d userspace/libraries/*.d \
