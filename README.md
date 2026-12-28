@@ -19,7 +19,10 @@ to get to the point where I truly understand it.
 That is the purpose of this repository.
 
 ## Building and running xv6
-Uh. Do Not Do That Yet. I have to rewrite the makefile with the new filepaths.
+You should be able to just run `make` now that the new makefile 
+is working. To run, you will need qemu or something similar, idk, 
+I think you can use other stuff too, but I use qemu; for that, 
+you can just run `make qemu-nox`.
 
 ```
 ORIGINAL ACKNOWLEDGMENTS
