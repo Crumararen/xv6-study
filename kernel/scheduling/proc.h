@@ -1,4 +1,8 @@
 // Per-CPU state
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "mmu.h"
+
 struct cpu {
   uchar apicid;                // Local APIC ID
   struct context *scheduler;   // swtch() here to enter scheduler

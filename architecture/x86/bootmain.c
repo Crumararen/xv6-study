@@ -7,7 +7,7 @@
 
 #include "kernel/types.h"
 #include "kernel/elf.h"
-#include "architecture/x86/x86.h"
+#include "architecture/x86/cpu.h"
 #include "architecture/x86/memlayout.h"
 
 #define SECTSIZE  512

@@ -1,4 +1,8 @@
 // Mutual exclusion lock.
+#ifndef SPINLOCK_H
+#define SPINLOCK_H
+#include "kernel/types.h"
+
 struct spinlock {
   uint locked;       // Is the lock held?
 
@@ -9,3 +13,4 @@ struct spinlock {
                      // that locked the lock.
 };
 
+#endif

@@ -1,32 +1,32 @@
 OBJS = \
-	bio.o\
-	console.o\
-	exec.o\
-	file.o\
-	fs.o\
-	ide.o\
-	ioapic.o\
-	kalloc.o\
-	kbd.o\
-	lapic.o\
-	log.o\
-	main.o\
-	mp.o\
-	picirq.o\
-	pipe.o\
-	proc.o\
-	sleeplock.o\
-	spinlock.o\
-	string.o\
-	swtch.o\
-	syscall.o\
-	sysfile.o\
-	sysproc.o\
-	trapasm.o\
-	trap.o\
-	uart.o\
-	vectors.o\
-	vm.o\
+	kernel/filesystem/bio.o\
+	kernel/console.o\
+	kernel/scheduling/exec.o\
+	kernel/filesystem/file.o\
+	kernel/filesystem/fs.o\
+	architecture/x86/ide.o\
+	architecture/x86/ioapic.o\
+	kernel/memory/kalloc.o\
+	architecture/x86/kbd.o\
+	architecture/x86/lapic.o\
+	kernel/filesystem/log.o\
+	kernel/main.o\
+	architecture/x86/mp.o\
+	architecture/x86/picirq.o\
+	kernel/filesystem/pipe.o\
+	kernel/scheduling/proc.o\
+	kernel/synch/sleeplock.o\
+	kernel/synch/spinlock.o\
+	kernel/string.o\
+	architecture/x86/assembly/swtch.o\
+	kernel/syscalls/syscall.o\
+	kernel/syscalls/sysfile.o\
+	kernel/syscalls/sysproc.o\
+	architecture/x86/assembly/trapasm.o\
+	kernel/interrupts/trap.o\
+	architecture/x86/uart.o\
+	architecture/x86/vectors.o\
+	kernel/memory/vm.o\
 
 # Cross-compiling (e.g., on Mac OS X)
 # TOOLPREFIX = i386-jos-elf
@@ -76,9 +76,9 @@ AS = $(TOOLPREFIX)gas
 LD = $(TOOLPREFIX)ld
 OBJCOPY = $(TOOLPREFIX)objcopy
 OBJDUMP = $(TOOLPREFIX)objdump
-CFLAGS = -fno-pic -static -fno-builtin -fno-strict-aliasing -O2 -Wall -MD -ggdb -m32 -Werror -fno-omit-frame-pointer -Wno-error=array-bounds -Wno-error=infinite-recursion
+CFLAGS = -I. -Ikernel -Iarchitecture/x86 -Ikernel/filesystem -Ikernel/scheduling -Ikernel/memory -Ikernel/syscalls -Ikernel/interrupts -Ikernel/synch -Iuserspace/libraries -fno-pic -static -fno-builtin -fno-strict-aliasing -O2 -Wall -MD -ggdb -m32 -Werror -fno-omit-frame-pointer -Wno-error=array-bounds -Wno-error=infinite-recursion
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
-ASFLAGS = -m32 -gdwarf-2 -Wa,-divide
+ASFLAGS = -m32 -gdwarf-2 -Wa,-divide -I.
 # FreeBSD ld wants ``elf_i386_fbsd''
 LDFLAGS += -m $(shell $(LD) -V | grep elf_i386 2>/dev/null | head -n 1)
 
@@ -90,40 +90,40 @@ ifneq ($(shell $(CC) -dumpspecs 2>/dev/null | grep -e '[^f]nopie'),)
 CFLAGS += -fno-pie -nopie
 endif
 
-xv6.img: bootblock kernel
+xv6.img: bootblock kernel.elf
 	dd if=/dev/zero of=xv6.img count=10000
 	dd if=bootblock of=xv6.img conv=notrunc
-	dd if=kernel of=xv6.img seek=1 conv=notrunc
+	dd if=kernel.elf of=xv6.img seek=1 conv=notrunc
 
 xv6memfs.img: bootblock kernelmemfs
 	dd if=/dev/zero of=xv6memfs.img count=10000
 	dd if=bootblock of=xv6memfs.img conv=notrunc
 	dd if=kernelmemfs of=xv6memfs.img seek=1 conv=notrunc
 
-bootblock: bootasm.S bootmain.c
-	$(CC) $(CFLAGS) -fno-pic -O -nostdinc -I. -c bootmain.c
-	$(CC) $(CFLAGS) -fno-pic -nostdinc -I. -c bootasm.S
-	$(LD) $(LDFLAGS) -N -e start -Ttext 0x7C00 -o bootblock.o bootasm.o bootmain.o
+bootblock: architecture/x86/assembly/bootasm.S architecture/x86/bootmain.c
+	$(CC) $(CFLAGS) -fno-pic -O -nostdinc -I. -c -o architecture/x86/bootmain.o architecture/x86/bootmain.c
+	$(CC) $(CFLAGS) -fno-pic -nostdinc -I. -c -o architecture/x86/assembly/bootasm.o architecture/x86/assembly/bootasm.S
+	$(LD) $(LDFLAGS) -N -e start -Ttext 0x7C00 -o bootblock.o architecture/x86/assembly/bootasm.o architecture/x86/bootmain.o
 	$(OBJDUMP) -S bootblock.o > bootblock.asm
 	$(OBJCOPY) -S -O binary -j .text bootblock.o bootblock
 	./sign.pl bootblock
 
-entryother: entryother.S
-	$(CC) $(CFLAGS) -fno-pic -nostdinc -I. -c entryother.S
-	$(LD) $(LDFLAGS) -N -e start -Ttext 0x7000 -o bootblockother.o entryother.o
+entryother: architecture/x86/assembly/entryother.S
+	$(CC) $(CFLAGS) -fno-pic -nostdinc -I. -c -o architecture/x86/assembly/entryother.o architecture/x86/assembly/entryother.S
+	$(LD) $(LDFLAGS) -N -e start -Ttext 0x7000 -o bootblockother.o architecture/x86/assembly/entryother.o
 	$(OBJCOPY) -S -O binary -j .text bootblockother.o entryother
 	$(OBJDUMP) -S bootblockother.o > entryother.asm
 
-initcode: initcode.S
-	$(CC) $(CFLAGS) -nostdinc -I. -c initcode.S
-	$(LD) $(LDFLAGS) -N -e start -Ttext 0 -o initcode.out initcode.o
+initcode: architecture/x86/assembly/initcode.S
+	$(CC) $(CFLAGS) -nostdinc -I. -c -o architecture/x86/assembly/initcode.o architecture/x86/assembly/initcode.S
+	$(LD) $(LDFLAGS) -N -e start -Ttext 0 -o initcode.out architecture/x86/assembly/initcode.o
 	$(OBJCOPY) -S -O binary initcode.out initcode
-	$(OBJDUMP) -S initcode.o > initcode.asm
+	$(OBJDUMP) -S architecture/x86/assembly/initcode.o > initcode.asm
 
-kernel: $(OBJS) entry.o entryother initcode kernel.ld
-	$(LD) $(LDFLAGS) -T kernel.ld -o kernel entry.o $(OBJS) -b binary initcode entryother
-	$(OBJDUMP) -S kernel > kernel.asm
-	$(OBJDUMP) -t kernel | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > kernel.sym
+kernel.elf: $(OBJS) architecture/x86/assembly/entry.o entryother initcode kernel.ld
+	$(LD) $(LDFLAGS) -T kernel.ld -o kernel.elf architecture/x86/assembly/entry.o $(OBJS) -b binary initcode entryother
+	$(OBJDUMP) -S kernel.elf > kernel.asm
+	$(OBJDUMP) -t kernel.elf | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > kernel.sym
 
 # kernelmemfs is a copy of kernel that maintains the
 # disk image in memory instead of writing to a disk.
@@ -131,33 +131,33 @@ kernel: $(OBJS) entry.o entryother initcode kernel.ld
 # exploring disk buffering implementations, but it is
 # great for testing the kernel on real hardware without
 # needing a scratch disk.
-MEMFSOBJS = $(filter-out ide.o,$(OBJS)) memide.o
-kernelmemfs: $(MEMFSOBJS) entry.o entryother initcode kernel.ld fs.img
-	$(LD) $(LDFLAGS) -T kernel.ld -o kernelmemfs entry.o  $(MEMFSOBJS) -b binary initcode entryother fs.img
+MEMFSOBJS = $(filter-out architecture/x86/ide.o,$(OBJS)) architecture/x86/memide.o
+kernelmemfs: $(MEMFSOBJS) architecture/x86/assembly/entry.o entryother initcode kernel.ld fs.img
+	$(LD) $(LDFLAGS) -T kernel.ld -o kernelmemfs architecture/x86/assembly/entry.o  $(MEMFSOBJS) -b binary initcode entryother fs.img
 	$(OBJDUMP) -S kernelmemfs > kernelmemfs.asm
 	$(OBJDUMP) -t kernelmemfs | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > kernelmemfs.sym
 
 tags: $(OBJS) entryother.S _init
 	etags *.S *.c
 
-vectors.S: vectors.pl
-	./vectors.pl > vectors.S
+architecture/x86/vectors.S: architecture/x86/vectors.pl
+	./architecture/x86/vectors.pl > architecture/x86/vectors.S
 
-ULIB = ulib.o usys.o printf.o umalloc.o
+ULIB = userspace/libraries/ulib.o architecture/x86/assembly/usys.o userspace/libraries/printf.o userspace/libraries/umalloc.o
 
-_%: %.o $(ULIB)
+_%: userspace/programs/%.o $(ULIB)
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $^
 	$(OBJDUMP) -S $@ > $*.asm
 	$(OBJDUMP) -t $@ | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$$/d' > $*.sym
 
-_forktest: forktest.o $(ULIB)
+_forktest: userspace/programs/forktest.o $(ULIB)
 	# forktest has less library code linked in - needs to be small
 	# in order to be able to max out the proc table.
-	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o _forktest forktest.o ulib.o usys.o
+	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o _forktest userspace/programs/forktest.o userspace/libraries/ulib.o architecture/x86/assembly/usys.o
 	$(OBJDUMP) -S _forktest > forktest.asm
 
-mkfs: mkfs.c fs.h
-	gcc -Werror -Wall -o mkfs mkfs.c
+mkfs: mkfs.c kernel/filesystem/fs.h
+	gcc -Werror -Wall -o mkfs mkfs.c -I.
 
 # Prevent deletion of intermediate files, e.g. cat.o, after first build, so
 # that disk image changes after first build are persistent until clean.  More
@@ -189,7 +189,11 @@ fs.img: mkfs README $(UPROGS)
 
 clean: 
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \
-	*.o *.d *.asm *.sym vectors.S bootblock entryother \
+	*.o *.d *.asm *.sym bootblock entryother \
+	kernel/*.o kernel/*/*.o architecture/x86/*.o architecture/x86/assembly/*.o \
+	userspace/programs/*.o userspace/libraries/*.o architecture/x86/vectors.S \
+	kernel/*.d kernel/*/*.d architecture/x86/*.d architecture/x86/assembly/*.d \
+	userspace/programs/*.d userspace/libraries/*.d \
 	initcode initcode.out kernel xv6.img fs.img kernelmemfs \
 	xv6memfs.img mkfs .gdbinit \
 	$(UPROGS)

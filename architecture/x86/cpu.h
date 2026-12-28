@@ -1,5 +1,9 @@
 // Routines to let C code use special x86 instructions.
 
+#ifndef __ASSEMBLER__
+#include "kernel/types.h"
+#endif
+
 static inline uchar
 inb(ushort port)
 {

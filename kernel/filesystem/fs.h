@@ -1,8 +1,11 @@
 // On-disk file system format.
 // Both the kernel and user programs use this header file.
 
+#ifndef FS_H
+#define FS_H
 #define ROOTINO 1  // root i-number
 #define BSIZE 512  // block size
+#include "kernel/types.h"
 
 // Disk layout:
 // [ boot block | super block | log | inode blocks |
@@ -54,3 +57,4 @@ struct dirent {
   char name[DIRSIZ];
 };
 
+#endif

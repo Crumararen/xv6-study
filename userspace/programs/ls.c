@@ -1,7 +1,7 @@
-#include "types.h"
-#include "stat.h"
-#include "user.h"
-#include "fs.h"
+#include "userspace/libraries/user.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/types.h"
+#include "kernel/stat.h"
 
 char*
 fmtname(char *path)
