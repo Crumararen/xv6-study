@@ -1,5 +1,5 @@
 #include "kernel/syscalls/syscall.h"
-#include "kernel/syscalls/traps.h"
+#include "kernel/interrupts/traps.h"
 
 #define SYSCALL(name) \
   .globl name; \
