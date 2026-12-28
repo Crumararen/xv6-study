@@ -1,12 +1,28 @@
-NOTE: we have stopped maintaining the x86 version of xv6, and switched
-our efforts to the RISC-V version
-(https://github.com/mit-pdos/xv6-riscv.git)
+
+## xv6 study operating system
+This repository is based on the xv6 operating system from MIT. 
 
 xv6 is a re-implementation of Dennis Ritchie's and Ken Thompson's Unix
 Version 6 (v6).  xv6 loosely follows the structure and style of v6,
 but is implemented for a modern x86-based multiprocessor using ANSI C.
 
-ACKNOWLEDGMENTS
+It was originally a fork of the main branch, but as I expect to
+diverge quite drastically from the original operating system 
+and main repository it is based on, even right from the get-go
+with this massive refactor, I decided to take down the original
+and re-upload it as an independent repository from scratch. 
+You can find the original repository linked on this page.
+
+I am hoping to eventually port this operating system to my own
+computer/cpu architecture, but before I can do that, I need 
+to get to the point where I truly understand it. 
+That is the purpose of this repository.
+
+## Building and running xv6
+Uh. Do Not Do That Yet. I have to rewrite the makefile with the new filepaths.
+
+```
+ORIGINAL ACKNOWLEDGMENTS
 
 xv6 is inspired by John Lions's Commentary on UNIX 6th Edition (Peer
 to Peer Communications; ISBN: 1-57398-013-7; 1st edition (June 14,
@@ -19,9 +35,9 @@ xv6 borrows code from the following sources:
     FreeBSD (ioapic.c)
     NetBSD (console.c)
 
-The following people have made contributions: Russ Cox (context switching,
-locking), Cliff Frey (MP), Xiao Yu (MP), Nickolai Zeldovich, and Austin
-Clements.
+The following people made major contributions to the original xv6 os: 
+Russ Cox (context switching, locking), Cliff Frey (MP), Xiao Yu (MP), 
+Nickolai Zeldovich, and Austin Clements.
 
 We are also grateful for the bug reports and patches contributed by Silas
 Boyd-Wickizer, Anton Burtsev, Cody Cutler, Mike CAT, Tej Chajed, eyalz800,
@@ -36,16 +52,4 @@ Wolovick, wxdao, Grant Wu, Jindong Zhang, Icenowy Zheng, and Zou Chang Wei.
 
 The code in the files that constitute xv6 is
 Copyright 2006-2018 Frans Kaashoek, Robert Morris, and Russ Cox.
-
-ERROR REPORTS
-
-We don't process error reports (see note on top of this file).
-
-BUILDING AND RUNNING XV6
-
-To build xv6 on an x86 ELF machine (like Linux or FreeBSD), run
-"make". On non-x86 or non-ELF machines (like OS X, even on x86), you
-will need to install a cross-compiler gcc suite capable of producing
-x86 ELF binaries (see https://pdos.csail.mit.edu/6.828/).
-Then run "make TOOLPREFIX=i386-jos-elf-". Now install the QEMU PC
-simulator and run "make qemu".
+```
