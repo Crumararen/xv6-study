@@ -1,0 +1,45 @@
+void _start(void)
+{
+    // ------------------------------------------------------------
+    // Construct the argument array for exec().
+    //
+    // Equivalent to:
+    //
+    //     char *argv[] = {
+    //         "init",
+    //         NULL
+    //     };
+    // ------------------------------------------------------------
+
+    char *argv[2];
+
+    argv[0] = "init";
+    argv[1] = NULL;
+
+
+    // ------------------------------------------------------------
+    // Replace this process with /init.
+    //
+    // This is actually a system call made using:
+    //
+    //     int $T_SYSCALL
+    //
+    // rather than an ordinary C function call.
+    // ------------------------------------------------------------
+
+    exec("init", argv);
+
+
+    // ------------------------------------------------------------
+    // exec() only returns if it failed.
+    //
+    // Terminate the process.
+    // ------------------------------------------------------------
+
+    exit();
+
+
+    // Should never be reached.
+    while (true)
+        ;
+}

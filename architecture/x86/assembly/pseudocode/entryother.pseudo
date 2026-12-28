@@ -1,0 +1,122 @@
+//
+// Code executed by each non-boot CPU.
+//
+// startothers() copies this code to a low physical address,
+// then patches:
+//
+//     start - 4   = per-CPU stack
+//     start - 8   = mpenter()
+//     start - 12  = physical address of entrypgdir
+//
+
+void start(void)
+{
+    // ------------------------------------------------------------
+    // CPU starts in 16-bit real mode.
+    // ------------------------------------------------------------
+
+    disable_interrupts();
+
+    AX = 0;
+
+    DS = AX;
+    ES = AX;
+    SS = AX;
+
+
+    // ------------------------------------------------------------
+    // Enter 32-bit protected mode.
+    // ------------------------------------------------------------
+
+    load_gdt(&gdtdesc);
+
+    uint32_t cr0 = read_cr0();
+
+    cr0 |= CR0_PE;
+
+    write_cr0(cr0);
+
+    far_jump(
+        CODE_SEGMENT_SELECTOR,
+        start32
+    );
+}
+
+
+void start32(void)
+{
+    // ------------------------------------------------------------
+    // Initialize protected-mode segments.
+    // ------------------------------------------------------------
+
+    AX = DATA_SEGMENT_SELECTOR;
+
+    DS = AX;
+    ES = AX;
+    SS = AX;
+
+    FS = 0;
+    GS = 0;
+
+
+    // ------------------------------------------------------------
+    // Enable 4 MB pages.
+    // ------------------------------------------------------------
+
+    CR4 |= CR4_PSE;
+
+
+    // ------------------------------------------------------------
+    // Install xv6's initial page directory.
+    // ------------------------------------------------------------
+
+    CR3 = *(uint32_t *)(start - 12);
+
+
+    // ------------------------------------------------------------
+    // Enable paging.
+    // ------------------------------------------------------------
+
+    CR0 |= CR0_PE;
+    CR0 |= CR0_PG;
+    CR0 |= CR0_WP;
+
+
+    // ------------------------------------------------------------
+    // Install this CPU's private kernel stack.
+    // ------------------------------------------------------------
+
+    ESP = *(uint32_t *)(start - 4);
+
+
+    // ------------------------------------------------------------
+    // Enter multiprocessor initialization.
+    // ------------------------------------------------------------
+
+    mpenter();
+
+
+    // mpenter() should never return.
+
+    bochs_breakpoint();
+
+    while (true)
+        ;
+}
+
+
+// Temporary bootstrap GDT.
+
+GDT gdt =
+{
+    NULL_SEGMENT,
+    CODE_SEGMENT(0, 0xFFFFFFFF),
+    DATA_SEGMENT(0, 0xFFFFFFFF)
+};
+
+
+GDTR gdtdesc =
+{
+    sizeof(gdt) - 1,
+    &gdt
+};

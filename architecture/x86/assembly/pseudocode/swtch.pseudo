@@ -1,0 +1,43 @@
+void swtch(struct context **old, struct context *new)
+{
+    // ------------------------------------------------------------
+    // Save the current CPU context.
+    // ------------------------------------------------------------
+
+    push(EBP);
+    push(EBX);
+    push(ESI);
+    push(EDI);
+
+
+    // The current stack pointer identifies the saved context.
+    *old = (struct context *)ESP;
+
+
+    // ------------------------------------------------------------
+    // Switch to the new context.
+    // ------------------------------------------------------------
+
+    ESP = (uint32_t)new;
+
+
+    // ------------------------------------------------------------
+    // Restore registers belonging to the new context.
+    // ------------------------------------------------------------
+
+    EDI = pop();
+    ESI = pop();
+    EBX = pop();
+    EBP = pop();
+
+
+    // ------------------------------------------------------------
+    // The return address is part of the new context's stack.
+    //
+    // ret:
+    //     EIP = pop();
+    //     jump to EIP;
+    // ------------------------------------------------------------
+
+    return_to_saved_eip();
+}

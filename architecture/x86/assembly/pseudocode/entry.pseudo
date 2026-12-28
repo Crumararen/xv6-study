@@ -1,0 +1,72 @@
+void entry(void)
+{
+    // ------------------------------------------------------------
+    // 1. Enable Page Size Extension (PSE)
+    //
+    // This allows the page tables to use 4 MB pages.
+    // xv6 uses these for its initial page directory.
+    // ------------------------------------------------------------
+
+    uint32_t cr4 = read_cr4();
+
+    cr4 |= CR4_PSE;
+
+    write_cr4(cr4);
+
+
+    // ------------------------------------------------------------
+    // 2. Install the initial kernel page directory
+    //
+    // entrypgdir is a statically-created page directory that
+    // provides the initial virtual-memory mappings needed by
+    // the kernel.
+    //
+    // CR3 tells the CPU where the page directory is located.
+    // ------------------------------------------------------------
+
+    write_cr3(physical_address(&entrypgdir));
+
+
+    // ------------------------------------------------------------
+    // 3. Enable paging
+    //
+    // CR0_PG:
+    //     Enable paging.
+    //
+    // CR0_WP:
+    //     Enable write protection, including for supervisor mode.
+    // ------------------------------------------------------------
+
+    uint32_t cr0 = read_cr0();
+
+    cr0 |= CR0_PG;
+    cr0 |= CR0_WP;
+
+    write_cr0(cr0);
+
+
+    // ------------------------------------------------------------
+    // 4. Set up the kernel stack
+    //
+    // The stack grows downward, so ESP starts at the top of
+    // the allocated stack.
+    // ------------------------------------------------------------
+
+    ESP = &stack + KSTACKSIZE;
+
+
+    // ------------------------------------------------------------
+    // 5. Transfer control to the C kernel
+    //
+    // main() is linked at its virtual/high address.
+    //
+    // An indirect jump is used because a direct jump would be
+    // encoded as a PC-relative instruction, which is not what
+    // we want during this transition.
+    // ------------------------------------------------------------
+
+    jump_to(main);
+
+
+    // No return is expected.
+}

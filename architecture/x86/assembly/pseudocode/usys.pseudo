@@ -1,0 +1,32 @@
+#define SYSCALL(name)                  \
+    int name(/* appropriate args */)   \
+    {                                  \
+        EAX = SYS_##name;              \
+        syscall_interrupt();          \
+        return EAX;                    \
+    }
+
+
+// Generated system-call wrappers.
+
+SYSCALL(fork);
+SYSCALL(exit);
+SYSCALL(wait);
+SYSCALL(pipe);
+SYSCALL(read);
+SYSCALL(write);
+SYSCALL(close);
+SYSCALL(kill);
+SYSCALL(exec);
+SYSCALL(open);
+SYSCALL(mknod);
+SYSCALL(unlink);
+SYSCALL(fstat);
+SYSCALL(link);
+SYSCALL(mkdir);
+SYSCALL(chdir);
+SYSCALL(dup);
+SYSCALL(getpid);
+SYSCALL(sbrk);
+SYSCALL(sleep);
+SYSCALL(uptime);

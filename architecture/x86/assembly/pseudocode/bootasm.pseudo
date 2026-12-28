@@ -1,0 +1,96 @@
+// BIOS loads the boot sector at physical address 0x7C00.
+// CPU begins here in 16-bit real mode.
+
+void boot_start(void)
+{
+    // CPU starts here in 16-bit real mode.
+
+    disable_interrupts();
+
+    // Initialize real-mode segments.
+    AX = 0;
+    DS = AX;
+    ES = AX;
+    SS = AX;
+
+
+    // Enable A20.
+
+    while (keyboard_controller_busy())
+        ;
+
+    keyboard_controller_command(0xD1);
+
+    while (keyboard_controller_busy())
+        ;
+
+    keyboard_controller_write_output_port(0xDF);
+
+
+    // Load temporary GDT.
+    load_gdt(&gdtdesc);
+
+
+    // Enable protected mode.
+    EAX = CR0;
+    EAX |= CR0_PE;
+    CR0 = EAX;
+
+
+    // Far jump reloads CS and transfers execution
+    // to the 32-bit entry point.
+    far_jump(CODE_SEGMENT, start32);
+}
+
+
+void start32(void)
+{
+    // Now executing in 32-bit protected mode.
+
+    // Initialize data segments.
+    AX = DATA_SEGMENT;
+
+    DS = AX;
+    ES = AX;
+    SS = AX;
+
+    FS = 0;
+    GS = 0;
+
+
+    // Initial stack.
+    ESP = (uint32_t)start;
+
+
+    // Hand control to the C bootloader.
+    bootmain();
+
+
+    // bootmain() should never return.
+    bochs_breakpoint();
+
+    while (true)
+        ;
+}
+
+
+// Bootstrap GDT:
+//
+// [0] null descriptor
+// [1] 32-bit executable/readable code segment
+// [2] writable data segment
+//
+// Both code and data segments cover the entire 32-bit
+// address space and have base address 0.
+
+GDT gdt = {
+    NULL_SEGMENT,
+    CODE_SEGMENT(0, 0xFFFFFFFF),
+    DATA_SEGMENT(0, 0xFFFFFFFF)
+};
+
+
+GDTR gdtdesc = {
+    sizeof(gdt) - 1,
+    &gdt
+};
