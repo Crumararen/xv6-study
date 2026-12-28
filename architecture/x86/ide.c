@@ -1,17 +1,17 @@
 // Simple PIO-based (non-DMA) IDE driver code.
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "memlayout.h"
-#include "mmu.h"
-#include "proc.h"
-#include "x86.h"
-#include "traps.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "fs.h"
-#include "buf.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
+#include "architecture/x86/memlayout.h"
+#include "architecture/x86/mmu.h"
+#include "kernel/scheduling/proc.h"
+#include "architecture/x86/cpu.h"
+#include "kernel/interrupts/traps.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/filesystem/buf.h"
 
 #define SECTOR_SIZE   512
 #define IDE_BSY       0x80

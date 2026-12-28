@@ -5,10 +5,10 @@
 // bootmain() loads an ELF kernel image from the disk starting at
 // sector 1 and then jumps to the kernel entry routine.
 
-#include "types.h"
-#include "elf.h"
-#include "x86.h"
-#include "memlayout.h"
+#include "kernel/types.h"
+#include "kernel/elf.h"
+#include "architecture/x86/x86.h"
+#include "architecture/x86/memlayout.h"
 
 #define SECTSIZE  512
 

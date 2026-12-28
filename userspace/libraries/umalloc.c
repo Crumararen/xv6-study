@@ -1,7 +1,7 @@
-#include "types.h"
-#include "stat.h"
-#include "user.h"
-#include "param.h"
+#include "userspace/libraries/user.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/stat.h"
 
 // Memory allocator by Kernighan and Ritchie,
 // The C programming Language, 2nd ed.  Section 8.7.

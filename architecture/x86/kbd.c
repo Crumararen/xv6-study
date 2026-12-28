@@ -1,7 +1,7 @@
-#include "types.h"
-#include "x86.h"
-#include "defs.h"
-#include "kbd.h"
+#include "architecture/x86/cpu.h"
+#include "architecture/x86/kbd.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
 
 int
 kbdgetc(void)

@@ -18,13 +18,13 @@
 // * B_DIRTY: the buffer data has been modified
 //     and needs to be written to disk.
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "fs.h"
-#include "buf.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/filesystem/buf.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
 
 struct {
   struct spinlock lock;

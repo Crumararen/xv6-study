@@ -1,8 +1,8 @@
 # Initial process execs /init.
 # This code runs in user space.
 
-#include "syscall.h"
-#include "traps.h"
+#include "kernel/syscalls/syscall.h"
+#include "kernel/interrupts/traps.h"
 
 
 # exec(init, argv)

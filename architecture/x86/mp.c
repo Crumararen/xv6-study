@@ -2,14 +2,14 @@
 // Search memory for MP description structures.
 // http://developer.intel.com/design/pentium/datashts/24201606.pdf
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "memlayout.h"
-#include "mp.h"
-#include "x86.h"
-#include "mmu.h"
-#include "proc.h"
+#include "architecture/x86/memlayout.h"
+#include "kernel/scheduling/proc.h"
+#include "architecture/x86/cpu.h"
+#include "architecture/x86/mmu.h"
+#include "architecture/x86/mp.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
 
 struct cpu cpus[NCPU];
 int ncpu;

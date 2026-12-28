@@ -1,11 +1,11 @@
-#include "types.h"
-#include "x86.h"
-#include "defs.h"
-#include "date.h"
-#include "param.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
+#include "kernel/date.h"
 #include "memlayout.h"
+#include "cpu.h"
 #include "mmu.h"
-#include "proc.h"
 
 int
 sys_fork(void)

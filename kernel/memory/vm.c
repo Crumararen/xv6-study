@@ -1,11 +1,11 @@
-#include "param.h"
-#include "types.h"
-#include "defs.h"
-#include "x86.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/param.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/elf.h"
 #include "memlayout.h"
+#include "cpu.h"
 #include "mmu.h"
-#include "proc.h"
-#include "elf.h"
 
 extern char data[];  // defined by kernel.ld
 pde_t *kpgdir;  // for use in scheduler()

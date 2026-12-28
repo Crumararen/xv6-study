@@ -9,17 +9,17 @@
 // routines.  The (higher-level) system call implementations
 // are in sysfile.c.
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "stat.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/filesystem/buf.h"
+#include "kernel/filesystem/file.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
+#include "kernel/stat.h"
 #include "mmu.h"
-#include "proc.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "fs.h"
-#include "buf.h"
-#include "file.h"
 
 #define min(a, b) ((a) < (b) ? (a) : (b))
 static void itrunc(struct inode*);

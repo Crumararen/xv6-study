@@ -1,11 +1,11 @@
-#include "types.h"
-#include "param.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
+#include "kernel/elf.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "proc.h"
-#include "defs.h"
-#include "x86.h"
-#include "elf.h"
+#include "cpu.h"
 
 int
 exec(char *path, char **argv)

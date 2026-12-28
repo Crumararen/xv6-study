@@ -2,18 +2,18 @@
 // Input is from the keyboard or serial port.
 // Output is written to the screen and serial port.
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "traps.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "fs.h"
-#include "file.h"
+#include "kernel/interrupts/traps.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/file.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "proc.h"
-#include "x86.h"
+#include "cpu.h"
 
 static void consputc(int);
 

@@ -1,11 +1,11 @@
-#include "types.h"
-#include "defs.h"
-#include "param.h"
+#include "kernel/syscalls/syscall.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "proc.h"
-#include "x86.h"
-#include "syscall.h"
+#include "cpu.h"
 
 // User code makes a system call with INT T_SYSCALL.
 // System call number in %eax.

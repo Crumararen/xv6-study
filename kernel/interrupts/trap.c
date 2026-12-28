@@ -1,12 +1,12 @@
-#include "types.h"
-#include "defs.h"
-#include "param.h"
+#include "kernel/interrupts/traps.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "proc.h"
-#include "x86.h"
-#include "traps.h"
-#include "spinlock.h"
+#include "cpu.h"
 
 // Interrupt descriptor table (shared by all CPUs).
 struct gatedesc idt[256];

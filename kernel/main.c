@@ -1,10 +1,10 @@
-#include "types.h"
-#include "defs.h"
-#include "param.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "proc.h"
-#include "x86.h"
+#include "cpu.h"
 
 static void startothers(void);
 static void mpmain(void)  __attribute__((noreturn));

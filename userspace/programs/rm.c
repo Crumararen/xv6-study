@@ -1,6 +1,6 @@
-#include "types.h"
-#include "stat.h"
-#include "user.h"
+#include "userspace/libraries/user.h"
+#include "kernel/types.h"
+#include "kernel/stat.h"
 
 int
 main(int argc, char *argv[])

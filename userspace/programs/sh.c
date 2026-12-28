@@ -1,8 +1,8 @@
 // Shell.
 
-#include "types.h"
-#include "user.h"
-#include "fcntl.h"
+#include "userspace/libraries/user.h"
+#include "kernel/types.h"
+#include "kernel/fcntl.h"
 
 // Parsed command representation
 #define EXEC  1

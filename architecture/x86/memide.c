@@ -1,17 +1,17 @@
 // Fake IDE disk; stores blocks in memory.
 // Useful for running kernel without scratch disk.
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "mmu.h"
-#include "proc.h"
-#include "x86.h"
-#include "traps.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "fs.h"
-#include "buf.h"
+#include "architecture/x86/mmu.h"
+#include "kernel/scheduling/proc.h"
+#include "architecture/x86/cpu.h"
+#include "kernel/interrupts/traps.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/filesystem/buf.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
 
 extern uchar _binary_fs_img_start[], _binary_fs_img_size[];
 

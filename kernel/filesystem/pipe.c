@@ -1,12 +1,12 @@
-#include "types.h"
-#include "defs.h"
-#include "param.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/filesystem/file.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
 #include "mmu.h"
-#include "proc.h"
-#include "fs.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "file.h"
 
 #define PIPESIZE 512
 

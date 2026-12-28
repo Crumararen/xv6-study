@@ -1,9 +1,9 @@
 // Test that fork fails gracefully.
 // Tiny executable so that the limit can be filling the proc table.
 
-#include "types.h"
-#include "stat.h"
-#include "user.h"
+#include "userspace/libraries/user.h"
+#include "kernel/types.h"
+#include "kernel/stat.h"
 
 #define N  1000
 

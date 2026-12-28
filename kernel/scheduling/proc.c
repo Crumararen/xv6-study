@@ -1,11 +1,11 @@
-#include "types.h"
-#include "defs.h"
-#include "param.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/types.h"
+#include "kernel/param.h"
+#include "kernel/defs.h"
 #include "memlayout.h"
 #include "mmu.h"
-#include "x86.h"
-#include "proc.h"
-#include "spinlock.h"
+#include "cpu.h"
 
 struct {
   struct spinlock lock;

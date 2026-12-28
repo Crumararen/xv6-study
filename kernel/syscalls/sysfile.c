@@ -4,17 +4,17 @@
 // user code, and calls into file.c and fs.c.
 //
 
-#include "types.h"
-#include "defs.h"
-#include "param.h"
-#include "stat.h"
+#include "kernel/scheduling/proc.h"
+#include "kernel/synch/sleeplock.h"
+#include "kernel/synch/spinlock.h"
+#include "kernel/filesystem/file.h"
+#include "kernel/filesystem/fs.h"
+#include "kernel/fcntl.h"
+#include "kernel/types.h"
+#include "kernel/defs.h"
+#include "kernel/param.h"
+#include "kernel/stat.h"
 #include "mmu.h"
-#include "proc.h"
-#include "fs.h"
-#include "spinlock.h"
-#include "sleeplock.h"
-#include "file.h"
-#include "fcntl.h"
 
 // Fetch the nth word-sized system call argument as a file descriptor
 // and return both the descriptor and the corresponding struct file.
