@@ -46,7 +46,7 @@ else ifeq ($(SHLANG),b)
 
 SHOBJ = userspace/programs/sh_b.o
 
-$(SHOBJ): userspace/programs/sh.b
+$(SHOBJ): userspace/programs/sh.b32
 	b32 $< -tlinux -o sh.asm
 	nasm -f elf32 sh.asm -o $@
 
